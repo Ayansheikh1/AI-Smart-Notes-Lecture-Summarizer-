@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>SmartNotes AI</title></head>
+<link rel="stylesheet" href="style.css">
+<body>
+
+
+
+<div class="app">
+
+  <div class="hdr">
+    <div class="hdr-brand">
+      <div class="hdr-icon">📚</div>
+      <div>
+        <div class="hdr-title">SmartNotes AI</div>
+        <div class="hdr-sub">Lecture & Document Summarizer</div>
+      </div>
+    </div>
+    <span class="badge">Powered by Claude</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="summarize" onclick="switchTab('summarize')"><span class="tab-icon">✨</span>Summarize</div>
+    <div class="tab" data-tab="keypoints" onclick="switchTab('keypoints')"><span class="tab-icon">🎯</span>Key Points</div>
+    <div class="tab" data-tab="flashcards" onclick="switchTab('flashcards')"><span class="tab-icon">🃏</span>Flashcards</div>
+    <div class="tab" data-tab="quiz" onclick="switchTab('quiz')"><span class="tab-icon">🧠</span>Quiz Me</div>
+  </div>
+
+  <div class="main">
+    <div class="panel panel-left">
+      <div class="input-label">Input Content</div>
+      <textarea class="textarea" id="inputText" placeholder="Paste your lecture notes, article, or any text here...&#10;&#10;e.g. 'Today we covered the fundamentals of machine learning, including supervised learning where models are trained on labeled data...'"></textarea>
+
+      <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+        <div class="upload-icon">📄</div>
+        <div class="upload-text">Drop PDF or text file here, or click to browse</div>
+        <div class="upload-hint">Supports .txt, .pdf, .md files</div>
+      </div>
+      <input type="file" class="file-input" id="fileInput" accept=".txt,.pdf,.md" onchange="handleFile(event)">
+
+      <div class="section-divider"></div>
+
+      <div class="input-label">Output Style</div>
+      <div class="format-row" id="formatRow">
+        <div class="fmt-btn sel" data-fmt="concise" onclick="selectFmt(this)">Concise</div>
+        <div class="fmt-btn" data-fmt="detailed" onclick="selectFmt(this)">Detailed</div>
+        <div class="fmt-btn" data-fmt="academic" onclick="selectFmt(this)">Academic</div>
+        <div class="fmt-btn" data-fmt="eli5" onclick="selectFmt(this)">Simple (ELI5)</div>
+      </div>
+
+      <button class="gen-btn" id="genBtn" onclick="generate()">
+        <span id="btnIcon">✨</span>
+        <span id="btnText">Generate Notes</span>
+      </button>
+
+      <div style="font-size:11px;color:var(--ink3);text-align:center;line-height:1.5">
+        🔒 Content is processed via Anthropic API &nbsp;·&nbsp; Not stored
+      </div>
+    </div>
+
+    <div class="panel panel-right" id="outputPanel">
+      <div class="output-section" id="outputSection">
+        <div class="out-header">
+          <div class="out-title" id="outTitle">📋 Summary</div>
+          <button class="copy-btn" onclick="copyOutput()" id="copyBtn" style="display:none">Copy</button>
+        </div>
+        <div class="result-box empty" id="resultBox">
+          <div class="empty-icon">✨</div>
+          <div>Your AI-generated notes will appear here</div>
+          <div style="font-size:11px;opacity:.6">Enter content and click Generate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</html>
